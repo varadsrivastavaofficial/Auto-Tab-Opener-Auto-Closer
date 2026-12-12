@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Tab Opener</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand-icon" width="28" height="28" />
+        <div class="brand-text">
+          <h1 class="title">Auto Tab Opener</h1>
+          <div class="status-pill" id="statusPill" data-state="active" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-label" id="statusLabel">Automation Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="themeToggle"
+          class="icon-btn"
+          aria-label="Switch to dark mode"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <label class="switch" title="Enable or disable automation">
+          <input type="checkbox" id="automationToggle" aria-label="Enable automation" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card" aria-labelledby="triggersHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title" id="triggersHeading">Trigger Websites</h2>
+            <span class="count-badge" id="triggerCount">1</span>
+          </div>
+          <span class="card-subtitle">Starts automation</span>
+        </div>
+
+        <form id="addTriggerForm" class="add-form" novalidate>
+          <input
+            type="text"
+            id="triggerInput"
+            class="input"
+            placeholder="linkedin.com or github.com"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Trigger website domain"
+          />
+          <button type="submit" class="btn btn-primary" id="addTriggerBtn">Add</button>
+        </form>
+        <p class="feedback" id="triggerFeedback" role="alert" aria-live="polite"></p>
+
+        <ul class="website-list compact-list" id="triggerList" aria-label="Trigger websites list"></ul>
+
+        <div class="empty-state compact-empty" id="triggerEmptyState" hidden>
+          <p class="empty-title">No trigger websites configured</p>
+          <p class="empty-desc">Add a domain above (e.g. linkedin.com) to trigger automation.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="websitesHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title" id="websitesHeading">Saved Websites</h2>
+            <span class="count-badge" id="websiteCount">0</span>
+          </div>
+          <span class="card-subtitle">Opens in background tabs</span>
+        </div>
+
+        <form id="addWebsiteForm" class="add-form" novalidate>
+          <input
+            type="url"
+            id="websiteInput"
+            class="input"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Website URL"
+          />
+          <button type="submit" class="btn btn-primary" id="addWebsiteBtn">Add</button>
+        </form>
+        <p class="feedback" id="websiteFeedback" role="alert" aria-live="polite"></p>
+
+        <ul class="website-list" id="websiteList" aria-label="Saved websites list"></ul>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <p class="empty-title">No websites added yet</p>
+          <p class="empty-desc">Add URLs above to open them automatically when you visit a trigger site.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="timerHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title" id="timerHeading">Auto-Close Timer</h2>
+          </div>
+          <span class="card-subtitle">Default: 5s</span>
+        </div>
+
+        <form id="timerForm" class="timer-form" novalidate>
+          <div class="timer-input-wrap">
+            <input
+              type="number"
+              id="durationInput"
+              class="input timer-input"
+              min="1"
+              max="600"
+              step="1"
+              value="5"
+              aria-label="Timer duration in seconds"
+            />
+            <span class="input-unit">sec</span>
+          </div>
+          <button type="submit" class="btn btn-secondary" id="saveTimerBtn">Save</button>
+          <button type="button" class="btn btn-ghost" id="resetTimerBtn">Reset</button>
+        </form>
+        <p class="feedback" id="timerFeedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Stored locally • Triggers only on your configured sites</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
