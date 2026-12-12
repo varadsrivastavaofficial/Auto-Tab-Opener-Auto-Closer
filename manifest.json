@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Tab Opener & Auto-Closer",
+  "version": "1.1.0",
+  "description": "Automatically opens saved websites in background tabs when you visit configured trigger websites and closes them after a timer.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto Tab Opener & Auto-Closer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
